@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise - Spending Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>SpendWise</h1>
+        <p>Personal Spending Dashboard</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Filter Spending by Date</h2>
+        
+            <div class="date-filter">
+                <label for="start-date">Start Date:</label>
+                <input type="date" id="start-date">
+        
+                <label for="end-date">End Date:</label>
+                <input type="date" id="end-date">
+        
+                <button id="filter-button">Apply Filter</button>
+                <button id="reset-button">Reset</button>
+            </div>
+        </section>
+        
+        <section class="summary">
+            <div class="summary-card">
+                <h3>Total Spending</h3>
+                <p id="total-spending">$0.00</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Shopping Trips</h3>
+                <p id="total-trips">0</p>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Spending by Category</h2>
+            <div id="category-results"></div>
+            <canvas id="category-chart"></canvas>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Spending by Store</h2>
+            <div id="store-results"></div>
+            <canvas id="store-chart"></canvas>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Monthly Spending</h2>
+            <div id="monthly-results"></div>
+            <canvas id="monthly-chart"></canvas>
+        </section>
+
+
+        <section class="dashboard-section">
+            <h2>Add Shopping Trip</h2>
+
+            <form id="trip-form">
+
+                <label for="store">Store Name</label>
+                <input type="text" id="store" placeholder="e.g. Walmart" required>
+
+                <label for="purchase-date">Purchase Date</label>
+                <input type="date" id="purchase-date" required>
+
+                <h3>Purchase Items</h3>
+
+                <div id="items-container">
+                    <div class="item-row">
+                        <input type="text" class="item-name" placeholder="Item name" required>
+
+                        <input type="number" class="item-amount" placeholder="Amount" min="0" step="0.01" required>
+
+                        <select class="item-category" required>
+                            <option value="">Select category</option>
+                            <option value="Groceries">Groceries</option>
+                            <option value="Household">Household</option>
+                            <option value="Personal Care">Personal Care</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" id="add-item-button">
+                    + Add Another Item
+                </button>
+
+                <button type="submit">
+                    Save Shopping Trip
+                </button>
+
+                <p id="form-message"></p>
+
+            </form>
+        </section>
+
+
+        <section class="dashboard-section">
+            <h2>Recent Shopping Trips</h2>
+            <div id="trip-results"></div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
